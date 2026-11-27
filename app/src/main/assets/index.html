@@ -57,6 +57,170 @@
 
         .rocker-switch { width: 12px; height: 22px; background: #000; border-radius: 2px; border: 1px solid #444; position: relative; cursor: pointer; }
         .rocker-switch::before { content: ''; position: absolute; top: 2px; left: 2px; right: 2px; height: 8px; background: #ef4444; border-radius: 1px; box-shadow: 0 0 4px #ef4444; }
+
+        /* ============ DIGITAL MIXER MASTER FADER STYLES ============ */
+        .mixer-console-panel {
+            background: linear-gradient(180deg, #27272a 0%, #18181b 45%, #09090b 100%);
+            border-top: 1px solid #3f3f46;
+            border-bottom: 1px solid #000000;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -4px 10px rgba(0,0,0,0.9);
+        }
+        .mixer-channel-strip {
+            background: linear-gradient(180deg, #1f2228 0%, #14161a 100%);
+            border: 1px solid #2e323b;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 4px 10px rgba(0,0,0,0.7);
+        }
+        .fader-well {
+            position: relative;
+            width: 38px;
+            height: 168px;
+            background: #07080a;
+            border-radius: 4px;
+            border: 1px solid #27272a;
+            box-shadow: inset 0 3px 8px rgba(0,0,0,0.95), 0 1px 0 rgba(255,255,255,0.08);
+            touch-action: none;
+            user-select: none;
+            cursor: ns-resize;
+        }
+        /* Celah rel & dust-cover brush mixer digital */
+        .fader-slot {
+            position: absolute;
+            top: 16px;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            background: #000000;
+            border-left: 1px solid #1e293b;
+            border-right: 1px solid #1e293b;
+            box-shadow: inset 0 0 4px #000;
+        }
+        .fader-slot::after {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0; left: 2px; right: 2px;
+            background: repeating-linear-gradient(0deg, #111827 0px, #111827 2px, #030712 2px, #030712 4px);
+        }
+        /* Knop Fader Motorized Style (P&G / Yamaha / Midas style) */
+        .fader-cap {
+            position: absolute;
+            left: 50%;
+            width: 30px;
+            height: 36px;
+            transform: translate(-50%, -50%);
+            border-radius: 3px;
+            background: linear-gradient(180deg,
+                #475569 0%,
+                #cbd5e1 10%,
+                #64748b 22%,
+                #1e293b 45%,
+                #0f172a 50%,
+                #1e293b 55%,
+                #64748b 78%,
+                #cbd5e1 90%,
+                #334155 100%
+            );
+            border: 1px solid #090d16;
+            box-shadow:
+                0 6px 10px rgba(0,0,0,0.9),
+                0 2px 3px rgba(0,0,0,0.8),
+                inset 0 1px 1px rgba(255,255,255,0.7),
+                inset 0 -1px 1px rgba(255,255,255,0.3);
+            pointer-events: none;
+            z-index: 10;
+            will-change: top;
+        }
+        /* Lekukan jari di tengah knop fader */
+        .fader-cap::before {
+            content: '';
+            position: absolute;
+            top: 8px; bottom: 8px; left: 2px; right: 2px;
+            background: linear-gradient(180deg, #0f172a 0%, #334155 50%, #0f172a 100%);
+            border-radius: 1px;
+        }
+        /* Garis indikator putih terang di tengah knop */
+        .fader-cap::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 1px; right: 1px;
+            height: 2px;
+            transform: translateY(-50%);
+            background: #ffffff;
+            box-shadow: 0 0 4px rgba(255,255,255,0.9);
+        }
+        .fader-cap-cyan::after {
+            background: #38bdf8;
+            box-shadow: 0 0 5px #38bdf8;
+        }
+        .fader-cap-amber::after {
+            background: #fbbf24;
+            box-shadow: 0 0 5px #fbbf24;
+        }
+        .mixer-db-screen {
+            background: #05080f;
+            border: 1px solid #1e293b;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.95);
+        }
+        .mixer-mute-btn {
+            background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+            border: 1px solid #0f172a;
+            color: #94a3b8;
+            box-shadow: 0 2px 3px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.15);
+            transition: all 0.1s ease;
+        }
+        .mixer-mute-btn.active {
+            background: linear-gradient(180deg, #ef4444 0%, #991b1b 100%);
+            border-color: #fca5a5;
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.85), inset 0 1px 1px rgba(255,255,255,0.4);
+        }
+        .mixer-on-btn {
+            background: linear-gradient(180deg, #16a34a 0%, #14532d 100%);
+            border: 1px solid #4ade80;
+            color: #ffffff;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+        }
+        .mixer-on-btn.muted {
+            background: linear-gradient(180deg, #27272a 0%, #18181b 100%);
+            border: 1px solid #3f3f46;
+            color: #52525b;
+            box-shadow: none;
+        }
+        .fader-meter-seg {
+            width: 6px;
+            height: 7px;
+            border-radius: 1px;
+            background: #111827;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+        .fader-meter-seg.g.on { background: #22c55e; box-shadow: 0 0 5px #22c55e; }
+        .fader-meter-seg.y.on { background: #eab308; box-shadow: 0 0 5px #eab308; }
+        .fader-meter-seg.r.on { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
+      /* =================== ANIMASI MARQUEE LCD =================== */
+.marquee-container {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    display: flex;
+}
+.marquee-text {
+    display: inline-block;
+    padding-left: 100%; /* Mulai dari luar layar kanan */
+    animation: marquee-scroll 12s linear infinite;
+}
+/* Jika teks lebih pendek dari layar, animasi bisa dihentikan via JS */
+.marquee-text.paused {
+    animation-play-state: paused;
+    padding-left: 0;
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+@keyframes marquee-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
     </style>
 </head>
 <body class="bg-stone-950 min-h-screen flex items-center justify-center p-1 overflow-x-hidden select-none">
@@ -78,14 +242,17 @@
                 <div class="flex items-center gap-1 shrink-0">
                     <input type="file" id="audio-file-input" accept="audio/*" class="hidden">
                     <button onclick="document.getElementById('audio-file-input').click()" class="push-btn text-[8px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded text-slate-900 bg-white hover:bg-slate-100 flex items-center gap-1">📂 <span>File</span></button>
-                    <input type="text" id="ytUrlInput" placeholder="Link YouTube..." class="text-[8px] sm:text-[10px] px-1.5 py-0.5 rounded bg-black/70 text-amber-300 border border-cyan-400/50 w-24 sm:w-32 focus:outline-none">
-                    <button id="extractYtBtn" onclick="sendUrlToAndroid()" class="push-btn text-[8px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded text-slate-950 bg-cyan-300 hover:bg-white">EXTRACT</button>
+                    
                     <button onclick="skipAudio(-5)" class="push-btn text-[8px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded text-slate-800" title="Mundur 5 detik">⏪ -5s</button>
                     <button id="btn-play-pause" onclick="togglePlayPause()" class="push-btn text-[8px] sm:text-[10px] font-bold px-2 py-0.5 rounded text-slate-800 disabled:opacity-50" disabled>▶ PLAY</button>
                     <button onclick="skipAudio(5)" class="push-btn text-[8px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded text-slate-800" title="Maju 5 detik">⏩ +5s</button>
                 </div>
                 <div class="bg-black/80 border border-cyan-400/50 rounded px-2 py-0.5 flex-1 max-w-xs overflow-hidden">
-                    <div class="font-lcd text-amber-300 text-xs truncate" id="audio-status-text">SIAP: SILAHKAN PILIH LAGU / YOUTUBE</div>
+                    <div class="font-lcd text-amber-300 text-xs overflow-hidden" style="height: 16px; line-height: 16px;">
+    <div class="marquee-container">
+        <div class="marquee-text" id="audio-status-text">SIAP: SILAHKAN PILIH LAGU / YOUTUBE</div>
+    </div>
+</div>
                     <div class="flex justify-between font-mono text-[8px] text-cyan-200 mt-0.5">
                         <span id="audio-time-curr">00:00</span>
                         <span id="audio-time-dur">00:00</span>
@@ -158,7 +325,7 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                    <!-- OUT1 VU METER (grid aligned) -->
+                    <!-- OUT1 VU METER -->
                     <div class="flex flex-col items-center gap-0.5">
                         <span class="text-[5px] sm:text-[6px] text-blue-300 font-mono font-bold">OUT 1</span>
                         <div class="xta-led-housing">
@@ -182,7 +349,7 @@
                             <button onclick="toggleMute('OUT1')" id="btn-mute-OUT1" class="push-btn text-[6px] sm:text-[7px] px-1 py-0.5 rounded font-bold">M</button>
                         </div>
                     </div>
-                    <!-- OUT2 VU METER (grid aligned) -->
+                    <!-- OUT2 VU METER -->
                     <div class="flex flex-col items-center gap-0.5">
                         <span class="text-[5px] sm:text-[6px] text-blue-300 font-mono font-bold">OUT 2</span>
                         <div class="xta-led-housing">
@@ -351,6 +518,163 @@
                 <div class="rack-screw-silver"></div><div class="rack-screw-silver"></div>
             </div>
         </div>
+
+        <!-- 5. DIGITAL CONSOLE MASTER OUTPUT FADER RACK (OUT 1 & OUT 2) -->
+        <div class="w-full bg-black rounded overflow-hidden shadow-2xl border border-stone-800 flex relative">
+            <div class="w-4 sm:w-6 bg-zinc-900 border-r border-zinc-800 flex flex-col justify-between items-center py-2 shrink-0 z-20">
+                <div class="rack-screw-black"></div><div class="rack-screw-black"></div>
+            </div>
+
+            <div class="flex-1 mixer-console-panel flex flex-col sm:flex-row items-stretch justify-between px-2.5 sm:px-4 py-2.5 my-[1px] gap-2.5">
+                
+                <!-- Kiri: Console Master Info & Link Control -->
+                <div class="flex sm:flex-col justify-between items-center sm:items-start sm:w-44 shrink-0 border-b sm:border-b-0 sm:border-r border-zinc-800 pb-2 sm:pb-0 sm:pr-3">
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_6px_#22d3ee]"></span>
+                            <span class="font-brand text-white font-extrabold text-xs sm:text-sm tracking-wider">MASTER OUT</span>
+                        </div>
+                        <span class="font-label text-[8px] sm:text-[9px] text-zinc-400 tracking-widest uppercase block mt-0.5">100MM MOTORIZED STAGE</span>
+                    </div>
+
+                    <div class="flex sm:flex-col items-center sm:items-stretch gap-1.5 sm:w-full mt-0 sm:mt-2">
+                        <button id="btn-link-faders" onclick="toggleFaderLink()" class="push-btn text-[8px] sm:text-[9px] font-bold px-2 py-1 rounded text-slate-900 flex items-center justify-center gap-1">
+                            🔗 <span id="lbl-link-faders">LINK CH 1+2: OFF</span>
+                        </button>
+                        <button onclick="resetAllMasterFaders()" class="push-btn text-[8px] sm:text-[9px] font-bold px-2 py-1 rounded text-slate-900">
+                            ↺ UNITY 0.0 dB
+                        </button>
+                    </div>
+
+                    <div class="hidden sm:block font-mono text-[8px] text-zinc-500 leading-tight mt-2">
+                        TAP 0dB: UNITY GAIN<br>
+                        DRAG: +10dB TO -∞
+                    </div>
+                </div>
+
+                <!-- Tengah/Kanan: 2 Channel Strip Fader Digital -->
+                <div class="flex-1 grid grid-cols-2 gap-2.5 sm:gap-4">
+                    
+                    <!-- CHANNEL STRIP: MASTER OUT 1 -->
+                    <div class="mixer-channel-strip rounded-md p-2 flex flex-col items-center justify-between">
+                        <!-- Header Strip -->
+                        <div class="w-full flex items-center justify-between border-b border-zinc-800 pb-1 mb-1.5">
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-1.5 py-0.5 rounded bg-cyan-950 border border-cyan-500/40 font-brand text-[9px] sm:text-[10px] text-cyan-300 font-bold">OUT 1</span>
+                                <span class="font-label text-[8px] sm:text-[9px] text-zinc-400 hidden xs:inline">SUB / LOW</span>
+                            </div>
+                            <button id="fader-on-OUT1" onclick="toggleMute('OUT1')" class="mixer-on-btn font-mono text-[8px] font-bold px-1.5 py-0.5 rounded cursor-pointer">ON</button>
+                        </div>
+
+                        <!-- Area Fader + Skala dB + Meter -->
+                        <div class="flex items-center justify-center gap-2 sm:gap-3 my-1">
+                            <!-- Skala dB Kiri -->
+                            <div class="h-[168px] flex flex-col justify-between py-[12px] text-right font-mono text-[7px] sm:text-[8px] text-zinc-400 leading-none select-none">
+                                <span class="text-amber-400 font-bold">+10</span>
+                                <span>+5</span>
+                                <span class="text-cyan-300 font-bold bg-cyan-950/80 px-1 rounded">0</span>
+                                <span>-5</span>
+                                <span>-10</span>
+                                <span>-20</span>
+                                <span>-40</span>
+                                <span class="text-zinc-500">-∞</span>
+                            </div>
+
+                            <!-- Track & Knop Fader -->
+                            <div class="fader-well" id="fader-track-OUT1" title="Geser naik/turun untuk atur level OUT 1">
+                                <!-- Garis Referensi Unity 0 dB -->
+                                <div class="absolute left-0 right-0 border-t border-dashed border-cyan-400/50 pointer-events-none" style="top: 23.5%;"></div>
+                                <div class="fader-slot"></div>
+                                <div class="fader-cap fader-cap-cyan" id="fader-cap-OUT1" style="top: 23.5%;"></div>
+                            </div>
+
+                            <!-- Mini Output Level Meter -->
+                            <div class="h-[168px] flex flex-col justify-between py-[14px] items-center bg-black/70 px-1 rounded border border-zinc-800/80">
+                                <div class="fader-meter-seg r" id="fm-clip-OUT1"></div>
+                                <div class="fader-meter-seg y" id="fm-lim-OUT1"></div>
+                                <div class="fader-meter-seg g" id="fm-3-OUT1"></div>
+                                <div class="fader-meter-seg g" id="fm-6-OUT1"></div>
+                                <div class="fader-meter-seg g" id="fm-12-OUT1"></div>
+                                <div class="fader-meter-seg g" id="fm-20-OUT1"></div>
+                                <div class="fader-meter-seg g" id="fm-30-OUT1"></div>
+                                <div class="fader-meter-seg g" id="fm-sig-OUT1"></div>
+                            </div>
+                        </div>
+
+                        <!-- Digital dB Readout & Tombol Kontrol Bawah -->
+                        <div class="w-full flex items-center justify-between gap-1.5 mt-1.5 pt-1.5 border-t border-zinc-800">
+                            <button onclick="setMasterFaderDb('OUT1', 0)" class="push-btn text-[8px] font-mono font-bold px-1.5 py-0.5 rounded text-slate-900" title="Set ke 0.0 dB">0dB</button>
+                            <div class="mixer-db-screen flex-1 text-center py-0.5 px-1 rounded">
+                                <span id="fader-val-OUT1" class="font-mono text-[10px] sm:text-xs font-bold text-cyan-300">0.0 dB</span>
+                            </div>
+                            <button id="fader-mute-OUT1" onclick="toggleMute('OUT1')" class="mixer-mute-btn text-[8px] font-mono font-bold px-1.5 py-0.5 rounded cursor-pointer">MUTE</button>
+                        </div>
+                    </div>
+
+                    <!-- CHANNEL STRIP: MASTER OUT 2 -->
+                    <div class="mixer-channel-strip rounded-md p-2 flex flex-col items-center justify-between">
+                        <!-- Header Strip -->
+                        <div class="w-full flex items-center justify-between border-b border-zinc-800 pb-1 mb-1.5">
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-1.5 py-0.5 rounded bg-amber-950 border border-amber-500/40 font-brand text-[9px] sm:text-[10px] text-amber-300 font-bold">OUT 2</span>
+                                <span class="font-label text-[8px] sm:text-[9px] text-zinc-400 hidden xs:inline">MID / HIGH</span>
+                            </div>
+                            <button id="fader-on-OUT2" onclick="toggleMute('OUT2')" class="mixer-on-btn font-mono text-[8px] font-bold px-1.5 py-0.5 rounded cursor-pointer">ON</button>
+                        </div>
+
+                        <!-- Area Fader + Skala dB + Meter -->
+                        <div class="flex items-center justify-center gap-2 sm:gap-3 my-1">
+                            <!-- Skala dB Kiri -->
+                            <div class="h-[168px] flex flex-col justify-between py-[12px] text-right font-mono text-[7px] sm:text-[8px] text-zinc-400 leading-none select-none">
+                                <span class="text-amber-400 font-bold">+10</span>
+                                <span>+5</span>
+                                <span class="text-amber-300 font-bold bg-amber-950/80 px-1 rounded">0</span>
+                                <span>-5</span>
+                                <span>-10</span>
+                                <span>-20</span>
+                                <span>-40</span>
+                                <span class="text-zinc-500">-∞</span>
+                            </div>
+
+                            <!-- Track & Knop Fader -->
+                            <div class="fader-well" id="fader-track-OUT2" title="Geser naik/turun untuk atur level OUT 2">
+                                <!-- Garis Referensi Unity 0 dB -->
+                                <div class="absolute left-0 right-0 border-t border-dashed border-amber-400/50 pointer-events-none" style="top: 23.5%;"></div>
+                                <div class="fader-slot"></div>
+                                <div class="fader-cap fader-cap-amber" id="fader-cap-OUT2" style="top: 23.5%;"></div>
+                            </div>
+
+                            <!-- Mini Output Level Meter -->
+                            <div class="h-[168px] flex flex-col justify-between py-[14px] items-center bg-black/70 px-1 rounded border border-zinc-800/80">
+                                <div class="fader-meter-seg r" id="fm-clip-OUT2"></div>
+                                <div class="fader-meter-seg y" id="fm-lim-OUT2"></div>
+                                <div class="fader-meter-seg g" id="fm-3-OUT2"></div>
+                                <div class="fader-meter-seg g" id="fm-6-OUT2"></div>
+                                <div class="fader-meter-seg g" id="fm-12-OUT2"></div>
+                                <div class="fader-meter-seg g" id="fm-20-OUT2"></div>
+                                <div class="fader-meter-seg g" id="fm-30-OUT2"></div>
+                                <div class="fader-meter-seg g" id="fm-sig-OUT2"></div>
+                            </div>
+                        </div>
+
+                        <!-- Digital dB Readout & Tombol Kontrol Bawah -->
+                        <div class="w-full flex items-center justify-between gap-1.5 mt-1.5 pt-1.5 border-t border-zinc-800">
+                            <button onclick="setMasterFaderDb('OUT2', 0)" class="push-btn text-[8px] font-mono font-bold px-1.5 py-0.5 rounded text-slate-900" title="Set ke 0.0 dB">0dB</button>
+                            <div class="mixer-db-screen flex-1 text-center py-0.5 px-1 rounded">
+                                <span id="fader-val-OUT2" class="font-mono text-[10px] sm:text-xs font-bold text-amber-300">0.0 dB</span>
+                            </div>
+                            <button id="fader-mute-OUT2" onclick="toggleMute('OUT2')" class="mixer-mute-btn text-[8px] font-mono font-bold px-1.5 py-0.5 rounded cursor-pointer">MUTE</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="w-4 sm:w-6 bg-zinc-900 border-l border-zinc-800 flex flex-col justify-between items-center py-2 shrink-0 z-20">
+                <div class="rack-screw-black"></div><div class="rack-screw-black"></div>
+            </div>
+        </div>
+
     </div>
 
     <!-- ============ PRESET MODAL (SAVE / LOAD) ============ -->
@@ -425,7 +749,70 @@ registerProcessor('dvc-softclip-processor', DvcSoftClipProcessor);
                 alert("Fitur ekstrak hanya berfungsi di dalam aplikasi Android.");
             }
         }
+        /* --- FUNGSI UPDATE STATUS & MARQUEE --- */
+function updateAudioStatusText(text, isMarquee = false) {
+    const el = document.getElementById('audio-status-text');
+    if (!el) return;
 
+    el.textContent = text;
+
+    // Hapus kelas paused dulu
+    el.classList.remove('paused');
+
+    if (isMarquee) {
+        // Paksa restart animasi dengan reflow
+        el.style.animation = 'none';
+        el.offsetHeight; // trigger reflow
+        el.style.animation = null;
+        
+        // Cek apakah teks lebih pendek dari container, jika iya jangan animasi
+        const containerWidth = el.parentElement.offsetWidth;
+        const textWidth = el.scrollWidth;
+        
+        if (textWidth < containerWidth) {
+            el.classList.add('paused'); // Diam di tempat
+        }
+    } else {
+        el.classList.add('paused'); // Teks biasa diam
+    }
+}
+
+  // Fungsi ini akan dipanggil oleh Android Bridge saat YT berhasil diekstrak
+/* --- MULAI COPY DARI SINI --- */
+function updateAudioStatusText(text, isMarquee = false) {
+    const el = document.getElementById('audio-status-text');
+    if (!el) return;
+
+    el.textContent = text;
+    el.classList.remove('paused');
+
+    if (isMarquee) {
+        el.style.animation = 'none';
+        el.offsetHeight; 
+        el.style.animation = null;
+        
+        const containerWidth = el.parentElement.offsetWidth;
+        const textWidth = el.scrollWidth;
+        
+        if (textWidth < containerWidth) {
+            el.classList.add('paused'); 
+        }
+    } else {
+        el.classList.add('paused'); 
+    }
+}
+
+// Fungsi ini akan dipanggil oleh Android Bridge saat YT berhasil diekstrak
+function onAudioExtractedWithTitle(audioUrl, songTitle) {
+    // Panggil fungsi bawaan Anda (ada di baris bawah)
+    onAudioExtracted(audioUrl);
+    
+    // Update LCD dengan judul lagu (aktifkan marquee)
+    if (songTitle) {
+        updateAudioStatusText(songTitle.toUpperCase(), true);
+    }
+}
+/* --- SAMPAI SINI --- */
         function onAudioExtracted(audioUrl) {
             const extractBtn = document.getElementById('extractYtBtn');
             if (extractBtn) extractBtn.innerText = "EXTRACT";
@@ -483,6 +870,8 @@ registerProcessor('dvc-softclip-processor', DvcSoftClipProcessor);
         let activeDlmsMenu = 'XOVER';
         let currentParamIdx = 0;
         let muteState = { OUT1: false, OUT2: false };
+        let masterFaderDb = { OUT1: 0.0, OUT2: 0.0 };
+        let isFaderLinked = false;
         let isDvcEnabled = true;
 
         const PRESET_STORAGE_KEY = 'xta_dp226_user_preset_v1';
@@ -523,11 +912,13 @@ registerProcessor('dvc-softclip-processor', DvcSoftClipProcessor);
 
         function currentStateSnapshot() {
             return {
-                version: '1.4',
+                version: '1.5',
                 timestamp: new Date().toISOString(),
                 dlmsData: JSON.parse(JSON.stringify(dlmsData)),
                 bbeRackData: JSON.parse(JSON.stringify(bbeRackData)),
                 muteState: Object.assign({}, muteState),
+                masterFaderDb: Object.assign({}, masterFaderDb),
+                isFaderLinked: isFaderLinked,
                 isDvcEnabled: isDvcEnabled
             };
         }
@@ -675,7 +1066,6 @@ registerProcessor('dvc-softclip-processor', DvcSoftClipProcessor);
             setTimeout(() => { if (typeof renderDlmsLcd === 'function') renderDlmsLcd(); }, 1500);
         }
 
-        /* renderSlotBar now refreshes modal instead (bar removed) */
         function renderSlotBar() {
             const modal = document.getElementById('preset-modal');
             if (modal && !modal.classList.contains('hidden')) {
@@ -791,13 +1181,21 @@ registerProcessor('dvc-softclip-processor', DvcSoftClipProcessor);
                 if (parsedObj.muteState) {
                     muteState.OUT1 = !!parsedObj.muteState.OUT1;
                     muteState.OUT2 = !!parsedObj.muteState.OUT2;
-                    ['OUT1', 'OUT2'].forEach(ch => {
-                        const btn = document.getElementById(`btn-mute-${ch}`);
-                        if (btn) {
-                            if (muteState[ch]) btn.classList.add('btn-mute-active');
-                            else btn.classList.remove('btn-mute-active');
-                        }
-                    });
+                    ['OUT1', 'OUT2'].forEach(ch => syncMuteUi(ch));
+                }
+                if (parsedObj.masterFaderDb) {
+                    if (typeof parsedObj.masterFaderDb.OUT1 === 'number') masterFaderDb.OUT1 = parsedObj.masterFaderDb.OUT1;
+                    if (typeof parsedObj.masterFaderDb.OUT2 === 'number') masterFaderDb.OUT2 = parsedObj.masterFaderDb.OUT2;
+                } else {
+                    masterFaderDb.OUT1 = 0.0;
+                    masterFaderDb.OUT2 = 0.0;
+                }
+                updateMasterFaderUi('OUT1');
+                updateMasterFaderUi('OUT2');
+
+                if (typeof parsedObj.isFaderLinked === 'boolean') {
+                    isFaderLinked = parsedObj.isFaderLinked;
+                    updateFaderLinkUi();
                 }
                 if (typeof parsedObj.isDvcEnabled === 'boolean') {
                     isDvcEnabled = parsedObj.isDvcEnabled;
@@ -962,8 +1360,8 @@ registerProcessor('dvc-softclip-processor', DvcSoftClipProcessor);
             splitter: null, merger: null, dvcHeadroomGain: null, dvcSoftClipper: null, dvcBrickwallLimiter: null,
             IN_A: { gain: null, delay: null, peq: [], comp: null, makeup: null, analyser: null },
             IN_B: { gain: null, delay: null, peq: [], comp: null, makeup: null, analyser: null },
-            OUT1: { routeA: null, routeB: null, routeOut2: null, peq: [], comp: null, makeup: null, hpf1: null, hpf2: null, lpf1: null, lpf2: null, gain: null, delay: null, shelfFilter: null, limiter: null, mute: null, analyser: null, sendL: null, sendR: null },
-            OUT2: { routeA: null, routeB: null, routeOut1: null, peq: [], comp: null, makeup: null, hpf1: null, hpf2: null, lpf1: null, lpf2: null, gain: null, delay: null, shelfFilter: null, limiter: null, mute: null, analyser: null, sendL: null, sendR: null }
+            OUT1: { routeA: null, routeB: null, routeOut2: null, peq: [], comp: null, makeup: null, hpf1: null, hpf2: null, lpf1: null, lpf2: null, gain: null, delay: null, shelfFilter: null, limiter: null, masterFader: null, mute: null, analyser: null, sendL: null, sendR: null },
+            OUT2: { routeA: null, routeB: null, routeOut1: null, peq: [], comp: null, makeup: null, hpf1: null, hpf2: null, lpf1: null, lpf2: null, gain: null, delay: null, shelfFilter: null, limiter: null, masterFader: null, mute: null, analyser: null, sendL: null, sendR: null }
         };
 
         function setParam(param, value, timeConstant = 0.015) {
@@ -1007,12 +1405,22 @@ registerProcessor('dvc-softclip-processor', DvcSoftClipProcessor);
 
         function cacheDomElements() {
             ['OUT1', 'OUT2'].forEach(ch => {
-                domLeds[`sig_${ch}`] = document.getElementById(`led-sig-${ch}`);
-                domLeds[`m12_${ch}`] = document.getElementById(`led-12-${ch}`);
-                domLeds[`m6_${ch}`]  = document.getElementById(`led-6-${ch}`);
-                domLeds[`m3_${ch}`]  = document.getElementById(`led-3-${ch}`);
-                domLeds[`lim_${ch}`] = document.getElementById(`led-lim-${ch}`);
-                domLeds[`clip_${ch}`]= document.getElementById(`led-clip-${ch}`);
+                domLeds[`sig_${ch}`]  = document.getElementById(`led-sig-${ch}`);
+                domLeds[`m12_${ch}`]  = document.getElementById(`led-12-${ch}`);
+                domLeds[`m6_${ch}`]   = document.getElementById(`led-6-${ch}`);
+                domLeds[`m3_${ch}`]   = document.getElementById(`led-3-${ch}`);
+                domLeds[`lim_${ch}`]  = document.getElementById(`led-lim-${ch}`);
+                domLeds[`clip_${ch}`] = document.getElementById(`led-clip-${ch}`);
+
+                /* Cache LED Meter pada Master Fader Rack */
+                domLeds[`fm_sig_${ch}`]  = document.getElementById(`fm-sig-${ch}`);
+                domLeds[`fm_30_${ch}`]   = document.getElementById(`fm-30-${ch}`);
+                domLeds[`fm_20_${ch}`]   = document.getElementById(`fm-20-${ch}`);
+                domLeds[`fm_12_${ch}`]   = document.getElementById(`fm-12-${ch}`);
+                domLeds[`fm_6_${ch}`]    = document.getElementById(`fm-6-${ch}`);
+                domLeds[`fm_3_${ch}`]    = document.getElementById(`fm-3-${ch}`);
+                domLeds[`fm_lim_${ch}`]  = document.getElementById(`fm-lim-${ch}`);
+                domLeds[`fm_clip_${ch}`] = document.getElementById(`fm-clip-${ch}`);
             });
             [1, 2].forEach(r => {
                 domLeds[`bbe${r}_clip`] = document.getElementById(`bbe${r}-led-clip`);
@@ -1077,6 +1485,7 @@ registerProcessor('dvc-softclip-processor', DvcSoftClipProcessor);
                 dsp[ch].shelfFilter.type = (ch === 'OUT1') ? 'lowshelf' : 'highshelf';
                 dsp[ch].limiter = audioCtx.createDynamicsCompressor();
                 dsp[ch].limiter.ratio.value = 20;
+                dsp[ch].masterFader = audioCtx.createGain();
                 dsp[ch].mute = audioCtx.createGain();
                 dsp[ch].analyser = audioCtx.createAnalyser();
                 dsp[ch].analyser.fftSize = 32;
@@ -1097,7 +1506,8 @@ registerProcessor('dvc-softclip-processor', DvcSoftClipProcessor);
                 dsp[ch].gain.connect(dsp[ch].delay);
                 dsp[ch].delay.connect(dsp[ch].shelfFilter);
                 dsp[ch].shelfFilter.connect(dsp[ch].limiter);
-                dsp[ch].limiter.connect(dsp[ch].mute);
+                dsp[ch].limiter.connect(dsp[ch].masterFader);
+                dsp[ch].masterFader.connect(dsp[ch].mute);
                 dsp[ch].mute.connect(dsp[ch].analyser);
                 dsp[ch].analyser.connect(dsp[ch].sendL);
                 dsp[ch].analyser.connect(dsp[ch].sendR);
@@ -1185,13 +1595,18 @@ registerProcessor('dvc-softclip-processor', DvcSoftClipProcessor);
             }
         }
 
-        function dbToLinear(db) { return Math.pow(10, db / 20); }
+        function dbToLinear(db) {
+            if (db <= -60) return 0.0;
+            return Math.pow(10, db / 20);
+        }
 
         function toggleDvcEngine() {
             isDvcEnabled = !isDvcEnabled;
             const btn = document.getElementById('btn-dvc-toggle');
-            if (isDvcEnabled) { btn.classList.add('dvc-btn-active'); btn.textContent = '🛡️ DVC: ON'; }
-            else { btn.classList.remove('dvc-btn-active'); btn.textContent = '⚠️ DVC: OFF'; }
+            if (btn) {
+                if (isDvcEnabled) { btn.classList.add('dvc-btn-active'); btn.textContent = '🛡️ DVC: ON'; }
+                else { btn.classList.remove('dvc-btn-active'); btn.textContent = '⚠️ DVC: OFF'; }
+            }
             syncAllDspNodes();
         }
 
@@ -1309,7 +1724,12 @@ registerProcessor('dvc-softclip-processor', DvcSoftClipProcessor);
                 }
 
                 if (ch === 'OUT1' || ch === 'OUT2') {
+                    /* Master Fader Gain Stage */
+                    if (dsp[ch].masterFader) {
+                        setParam(dsp[ch].masterFader.gain, dbToLinear(masterFaderDb[ch]));
+                    }
                     setParam(dsp[ch].mute.gain, muteState[ch] ? 0 : 1);
+
                     const matrixSource = data.MATRIX ? data.MATRIX.find(i => i.key === 'routeSource') : null;
                     const routeVal = matrixSource ? matrixSource.val : (ch === 'OUT1' ? 'INPUT A' : 'INPUT B');
 
@@ -1396,6 +1816,151 @@ registerProcessor('dvc-softclip-processor', DvcSoftClipProcessor);
             }
 
             if (typeof requestEqRender === 'function') requestEqRender();
+        }
+
+        /* ============ DIGITAL MIXER MASTER FADER LOGIC ============ */
+        // Kurva logaritmik fader konsol digital (+10 dB s/d -60 dB / -∞)
+        // Posisi 0.0 = atas (+10 dB), 0.235 = 0.0 dB (Unity), 1.0 = bawah (-∞)
+        function faderPosToDb(pos) {
+            pos = Math.max(0, Math.min(1, pos));
+            if (pos >= 0.995) return -60.0; // -∞
+            if (pos <= 0.235) {
+                // Zona atas: +10 dB sampai 0 dB
+                const ratio = 1 - (pos / 0.235);
+                return parseFloat((ratio * 10.0).toFixed(1));
+            } else if (pos <= 0.65) {
+                // Zona tengah presisi: 0 dB sampai -20 dB
+                const ratio = (pos - 0.235) / (0.65 - 0.235);
+                return parseFloat((-ratio * 20.0).toFixed(1));
+            } else {
+                // Zona bawah: -20 dB sampai -60 dB
+                const ratio = (pos - 0.65) / (1.0 - 0.65);
+                return parseFloat((-20.0 - ratio * 40.0).toFixed(1));
+            }
+        }
+
+        function dbToFaderPos(db) {
+            if (db <= -60.0) return 1.0;
+            if (db >= 10.0) return 0.0;
+            if (db >= 0.0) {
+                return (1 - (db / 10.0)) * 0.235;
+            } else if (db >= -20.0) {
+                return 0.235 + ((-db / 20.0) * (0.65 - 0.235));
+            } else {
+                return 0.65 + (((-db - 20.0) / 40.0) * (1.0 - 0.65));
+            }
+        }
+
+        function updateMasterFaderUi(ch) {
+            const db = masterFaderDb[ch];
+            const pos = dbToFaderPos(db);
+            // Margin atas & bawah track 18px agar knop tidak keluar frame
+            const minPx = 18;
+            const maxPx = 150;
+            const topPx = minPx + pos * (maxPx - minPx);
+
+            const capEl = document.getElementById(`fader-cap-${ch}`);
+            const valEl = document.getElementById(`fader-val-${ch}`);
+            if (capEl) capEl.style.top = `${topPx}px`;
+            if (valEl) {
+                if (db <= -60.0) {
+                    valEl.textContent = '-∞ dB';
+                } else {
+                    valEl.textContent = (db > 0 ? '+' : '') + db.toFixed(1) + ' dB';
+                }
+            }
+        }
+
+        function setMasterFaderDb(ch, dbVal, skipLink = false) {
+            const clamped = Math.max(-60.0, Math.min(10.0, parseFloat(dbVal.toFixed(1))));
+            const delta = clamped - masterFaderDb[ch];
+            masterFaderDb[ch] = clamped;
+            updateMasterFaderUi(ch);
+
+            if (isFaderLinked && !skipLink) {
+                const otherCh = ch === 'OUT1' ? 'OUT2' : 'OUT1';
+                const otherNew = Math.max(-60.0, Math.min(10.0, parseFloat((masterFaderDb[otherCh] + delta).toFixed(1))));
+                masterFaderDb[otherCh] = otherNew;
+                updateMasterFaderUi(otherCh);
+            }
+            syncAllDspNodes();
+        }
+
+        function toggleFaderLink() {
+            isFaderLinked = !isFaderLinked;
+            updateFaderLinkUi();
+        }
+
+        function updateFaderLinkUi() {
+            const btn = document.getElementById('btn-link-faders');
+            const lbl = document.getElementById('lbl-link-faders');
+            if (btn && lbl) {
+                if (isFaderLinked) {
+                    btn.classList.add('ch-btn-active');
+                    lbl.textContent = 'LINK CH 1+2: ON';
+                } else {
+                    btn.classList.remove('ch-btn-active');
+                    lbl.textContent = 'LINK CH 1+2: OFF';
+                }
+            }
+        }
+
+        function resetAllMasterFaders() {
+            masterFaderDb.OUT1 = 0.0;
+            masterFaderDb.OUT2 = 0.0;
+            updateMasterFaderUi('OUT1');
+            updateMasterFaderUi('OUT2');
+            syncAllDspNodes();
+        }
+
+        function setupMasterFaderDrag(ch) {
+            const track = document.getElementById(`fader-track-${ch}`);
+            if (!track) return;
+
+            let isDragging = false;
+            const minPx = 18;
+            const maxPx = 150;
+
+            function applyClientY(clientY) {
+                const rect = track.getBoundingClientRect();
+                const relY = clientY - rect.top;
+                const norm = (relY - minPx) / (maxPx - minPx);
+                const newDb = faderPosToDb(norm);
+                setMasterFaderDb(ch, newDb);
+            }
+
+            track.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                applyClientY(e.clientY);
+                const onMove = (me) => { if (isDragging) applyClientY(me.clientY); };
+                const onUp = () => {
+                    isDragging = false;
+                    window.removeEventListener('mousemove', onMove);
+                    window.removeEventListener('mouseup', onUp);
+                };
+                window.addEventListener('mousemove', onMove);
+                window.addEventListener('mouseup', onUp);
+            });
+
+            track.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    isDragging = true;
+                    applyClientY(e.touches[0].clientY);
+                }
+            }, { passive: true });
+
+            track.addEventListener('touchmove', (e) => {
+                if (isDragging && e.touches.length === 1) {
+                    if (e.cancelable) e.preventDefault();
+                    applyClientY(e.touches[0].clientY);
+                }
+            }, { passive: false });
+
+            track.addEventListener('touchend', () => { isDragging = false; });
+            track.addEventListener('touchcancel', () => { isDragging = false; });
+
+            /* Double-click / Double-tap cepat untuk reset ke 0.0 dB */
+            track.addEventListener('dblclick', () => setMasterFaderDb(ch, 0.0));
         }
 
         /* ============ EQ RESPONSE GRAPH ============ */
@@ -1681,6 +2246,14 @@ registerProcessor('dvc-softclip-processor', DvcSoftClipProcessor);
             }
         }
 
+        function setSegState(el, active) {
+            if (el && el._active !== active) {
+                el._active = active;
+                if (active) el.classList.add('on');
+                else el.classList.remove('on');
+            }
+        }
+
         const dataArray = new Uint8Array(32);
         let lastMeterUpdate = 0;
         const meterChannels = ['OUT1', 'OUT2'];
@@ -1700,17 +2273,28 @@ registerProcessor('dvc-softclip-processor', DvcSoftClipProcessor);
                             if (v > peak) peak = v;
                         }
                     }
-                    /* Threshold = 10^(dB/20) -> presisi dengan label dB */
-                    setLedState(domLeds[`sig_${ch}`],  peak > 0.010);   // SIG ≈ -40 dB
-                    setLedState(domLeds[`m12_${ch}`],  peak > 0.251);   // -12 dB
-                    setLedState(domLeds[`m6_${ch}`],   peak > 0.501);   // -6 dB
-                    setLedState(domLeds[`m3_${ch}`],   peak > 0.708);   // -3 dB
 
                     const compRed = dsp[ch].comp ? dsp[ch].comp.reduction : 0;
                     const limRed  = dsp[ch].limiter ? dsp[ch].limiter.reduction : 0;
                     const isLimiterActive = (compRed < -0.5) || (limRed < -0.5) || (peak > 0.89);
-                    setLedState(domLeds[`lim_${ch}`], isLimiterActive); // LIM
-                    setLedState(domLeds[`clip_${ch}`], peak > 0.95);    // CLIP ≈ -0.4 dB
+
+                    /* XTA Rack LED */
+                    setLedState(domLeds[`sig_${ch}`],  peak > 0.010);
+                    setLedState(domLeds[`m12_${ch}`],  peak > 0.251);
+                    setLedState(domLeds[`m6_${ch}`],   peak > 0.501);
+                    setLedState(domLeds[`m3_${ch}`],   peak > 0.708);
+                    setLedState(domLeds[`lim_${ch}`],  isLimiterActive);
+                    setLedState(domLeds[`clip_${ch}`], peak > 0.95);
+
+                    /* Master Fader Rack LED Meter */
+                    setSegState(domLeds[`fm_sig_${ch}`],  peak > 0.010);
+                    setSegState(domLeds[`fm_30_${ch}`],   peak > 0.031);
+                    setSegState(domLeds[`fm_20_${ch}`],   peak > 0.100);
+                    setSegState(domLeds[`fm_12_${ch}`],   peak > 0.251);
+                    setSegState(domLeds[`fm_6_${ch}`],    peak > 0.501);
+                    setSegState(domLeds[`fm_3_${ch}`],    peak > 0.708);
+                    setSegState(domLeds[`fm_lim_${ch}`],  isLimiterActive);
+                    setSegState(domLeds[`fm_clip_${ch}`], peak > 0.95);
 
                     if (ch === 'OUT1') updateBbeLadders(1, peak);
                     if (ch === 'OUT2') updateBbeLadders(2, peak);
@@ -1721,11 +2305,11 @@ registerProcessor('dvc-softclip-processor', DvcSoftClipProcessor);
 
         function updateBbeLadders(rackNum, peak) {
             const on = bbeRackData[rackNum] && bbeRackData[rackNum].active;
-            setLedState(domLeds[`bbe${rackNum}_20`],  on && peak > 0.100);  // -20 dB
-            setLedState(domLeds[`bbe${rackNum}_12`],  on && peak > 0.251);  // -12 dB
-            setLedState(domLeds[`bbe${rackNum}_6`],   on && peak > 0.501);  // -6 dB
-            setLedState(domLeds[`bbe${rackNum}_0`],   on && peak > 0.891);  // ~ -1 dB
-            setLedState(domLeds[`bbe${rackNum}_clip`],on && peak > 0.980);  // CLIP
+            setLedState(domLeds[`bbe${rackNum}_20`],  on && peak > 0.100);
+            setLedState(domLeds[`bbe${rackNum}_12`],  on && peak > 0.251);
+            setLedState(domLeds[`bbe${rackNum}_6`],   on && peak > 0.501);
+            setLedState(domLeds[`bbe${rackNum}_0`],   on && peak > 0.891);
+            setLedState(domLeds[`bbe${rackNum}_clip`],on && peak > 0.980);
         }
 
         function updateBbeUi(rackNum) {
@@ -1782,13 +2366,23 @@ registerProcessor('dvc-softclip-processor', DvcSoftClipProcessor);
             renderDlmsLcd();
         }
 
+        function syncMuteUi(ch) {
+            const isMuted = muteState[ch];
+            /* Tombol Mute di XTA Rack */
+            const xtaBtn = document.getElementById(`btn-mute-${ch}`);
+            if (xtaBtn) xtaBtn.classList.toggle('btn-mute-active', isMuted);
+
+            /* Tombol Mute & ON di Master Fader Rack */
+            const faderMuteBtn = document.getElementById(`fader-mute-${ch}`);
+            if (faderMuteBtn) faderMuteBtn.classList.toggle('active', isMuted);
+
+            const faderOnBtn = document.getElementById(`fader-on-${ch}`);
+            if (faderOnBtn) faderOnBtn.classList.toggle('muted', isMuted);
+        }
+
         function toggleMute(ch) {
             muteState[ch] = !muteState[ch];
-            const btn = document.getElementById(`btn-mute-${ch}`);
-            if (btn) {
-                if (muteState[ch]) btn.classList.add('btn-mute-active');
-                else btn.classList.remove('btn-mute-active');
-            }
+            syncMuteUi(ch);
             syncAllDspNodes();
         }
 
@@ -1960,6 +2554,10 @@ registerProcessor('dvc-softclip-processor', DvcSoftClipProcessor);
         renderDlmsLcd();
         updateBbeUi(1);
         updateBbeUi(2);
+        setupMasterFaderDrag('OUT1');
+        setupMasterFaderDrag('OUT2');
+        updateMasterFaderUi('OUT1');
+        updateMasterFaderUi('OUT2');
 
         /* Close modal on backdrop click */
         document.addEventListener('DOMContentLoaded', () => {
@@ -1970,7 +2568,6 @@ registerProcessor('dvc-softclip-processor', DvcSoftClipProcessor);
                 });
             }
         });
-        /* If DOMContentLoaded already fired */
         (function() {
             const modal = document.getElementById('preset-modal');
             if (modal && !modal._backdropBound) {
