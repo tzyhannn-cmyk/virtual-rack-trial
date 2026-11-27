@@ -186,16 +186,6 @@
             color: #52525b;
             box-shadow: none;
         }
-        .fader-meter-seg {
-            width: 6px;
-            height: 7px;
-            border-radius: 1px;
-            background: #111827;
-            border: 1px solid rgba(255,255,255,0.04);
-        }
-        .fader-meter-seg.g.on { background: #22c55e; box-shadow: 0 0 5px #22c55e; }
-        .fader-meter-seg.y.on { background: #eab308; box-shadow: 0 0 5px #eab308; }
-        .fader-meter-seg.r.on { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
       /* =================== ANIMASI MARQUEE LCD =================== */
 .marquee-container {
     width: 100%;
@@ -566,7 +556,7 @@
                             <button id="fader-on-OUT1" onclick="toggleMute('OUT1')" class="mixer-on-btn font-mono text-[8px] font-bold px-1.5 py-0.5 rounded cursor-pointer">ON</button>
                         </div>
 
-                        <!-- Area Fader + Skala dB + Meter -->
+                        <!-- Area Fader + Skala dB -->
                         <div class="flex items-center justify-center gap-2 sm:gap-3 my-1">
                             <!-- Skala dB Kiri -->
                             <div class="h-[168px] flex flex-col justify-between py-[12px] text-right font-mono text-[7px] sm:text-[8px] text-zinc-400 leading-none select-none">
@@ -586,18 +576,6 @@
                                 <div class="absolute left-0 right-0 border-t border-dashed border-cyan-400/50 pointer-events-none" style="top: 23.5%;"></div>
                                 <div class="fader-slot"></div>
                                 <div class="fader-cap fader-cap-cyan" id="fader-cap-OUT1" style="top: 23.5%;"></div>
-                            </div>
-
-                            <!-- Mini Output Level Meter -->
-                            <div class="h-[168px] flex flex-col justify-between py-[14px] items-center bg-black/70 px-1 rounded border border-zinc-800/80">
-                                <div class="fader-meter-seg r" id="fm-clip-OUT1"></div>
-                                <div class="fader-meter-seg y" id="fm-lim-OUT1"></div>
-                                <div class="fader-meter-seg g" id="fm-3-OUT1"></div>
-                                <div class="fader-meter-seg g" id="fm-6-OUT1"></div>
-                                <div class="fader-meter-seg g" id="fm-12-OUT1"></div>
-                                <div class="fader-meter-seg g" id="fm-20-OUT1"></div>
-                                <div class="fader-meter-seg g" id="fm-30-OUT1"></div>
-                                <div class="fader-meter-seg g" id="fm-sig-OUT1"></div>
                             </div>
                         </div>
 
@@ -622,7 +600,7 @@
                             <button id="fader-on-OUT2" onclick="toggleMute('OUT2')" class="mixer-on-btn font-mono text-[8px] font-bold px-1.5 py-0.5 rounded cursor-pointer">ON</button>
                         </div>
 
-                        <!-- Area Fader + Skala dB + Meter -->
+                        <!-- Area Fader + Skala dB -->
                         <div class="flex items-center justify-center gap-2 sm:gap-3 my-1">
                             <!-- Skala dB Kiri -->
                             <div class="h-[168px] flex flex-col justify-between py-[12px] text-right font-mono text-[7px] sm:text-[8px] text-zinc-400 leading-none select-none">
@@ -642,18 +620,6 @@
                                 <div class="absolute left-0 right-0 border-t border-dashed border-amber-400/50 pointer-events-none" style="top: 23.5%;"></div>
                                 <div class="fader-slot"></div>
                                 <div class="fader-cap fader-cap-amber" id="fader-cap-OUT2" style="top: 23.5%;"></div>
-                            </div>
-
-                            <!-- Mini Output Level Meter -->
-                            <div class="h-[168px] flex flex-col justify-between py-[14px] items-center bg-black/70 px-1 rounded border border-zinc-800/80">
-                                <div class="fader-meter-seg r" id="fm-clip-OUT2"></div>
-                                <div class="fader-meter-seg y" id="fm-lim-OUT2"></div>
-                                <div class="fader-meter-seg g" id="fm-3-OUT2"></div>
-                                <div class="fader-meter-seg g" id="fm-6-OUT2"></div>
-                                <div class="fader-meter-seg g" id="fm-12-OUT2"></div>
-                                <div class="fader-meter-seg g" id="fm-20-OUT2"></div>
-                                <div class="fader-meter-seg g" id="fm-30-OUT2"></div>
-                                <div class="fader-meter-seg g" id="fm-sig-OUT2"></div>
                             </div>
                         </div>
 
@@ -1411,16 +1377,6 @@ function onAudioExtractedWithTitle(audioUrl, songTitle) {
                 domLeds[`m3_${ch}`]   = document.getElementById(`led-3-${ch}`);
                 domLeds[`lim_${ch}`]  = document.getElementById(`led-lim-${ch}`);
                 domLeds[`clip_${ch}`] = document.getElementById(`led-clip-${ch}`);
-
-                /* Cache LED Meter pada Master Fader Rack */
-                domLeds[`fm_sig_${ch}`]  = document.getElementById(`fm-sig-${ch}`);
-                domLeds[`fm_30_${ch}`]   = document.getElementById(`fm-30-${ch}`);
-                domLeds[`fm_20_${ch}`]   = document.getElementById(`fm-20-${ch}`);
-                domLeds[`fm_12_${ch}`]   = document.getElementById(`fm-12-${ch}`);
-                domLeds[`fm_6_${ch}`]    = document.getElementById(`fm-6-${ch}`);
-                domLeds[`fm_3_${ch}`]    = document.getElementById(`fm-3-${ch}`);
-                domLeds[`fm_lim_${ch}`]  = document.getElementById(`fm-lim-${ch}`);
-                domLeds[`fm_clip_${ch}`] = document.getElementById(`fm-clip-${ch}`);
             });
             [1, 2].forEach(r => {
                 domLeds[`bbe${r}_clip`] = document.getElementById(`bbe${r}-led-clip`);
@@ -2246,14 +2202,6 @@ function onAudioExtractedWithTitle(audioUrl, songTitle) {
             }
         }
 
-        function setSegState(el, active) {
-            if (el && el._active !== active) {
-                el._active = active;
-                if (active) el.classList.add('on');
-                else el.classList.remove('on');
-            }
-        }
-
         const dataArray = new Uint8Array(32);
         let lastMeterUpdate = 0;
         const meterChannels = ['OUT1', 'OUT2'];
@@ -2285,16 +2233,6 @@ function onAudioExtractedWithTitle(audioUrl, songTitle) {
                     setLedState(domLeds[`m3_${ch}`],   peak > 0.708);
                     setLedState(domLeds[`lim_${ch}`],  isLimiterActive);
                     setLedState(domLeds[`clip_${ch}`], peak > 0.95);
-
-                    /* Master Fader Rack LED Meter */
-                    setSegState(domLeds[`fm_sig_${ch}`],  peak > 0.010);
-                    setSegState(domLeds[`fm_30_${ch}`],   peak > 0.031);
-                    setSegState(domLeds[`fm_20_${ch}`],   peak > 0.100);
-                    setSegState(domLeds[`fm_12_${ch}`],   peak > 0.251);
-                    setSegState(domLeds[`fm_6_${ch}`],    peak > 0.501);
-                    setSegState(domLeds[`fm_3_${ch}`],    peak > 0.708);
-                    setSegState(domLeds[`fm_lim_${ch}`],  isLimiterActive);
-                    setSegState(domLeds[`fm_clip_${ch}`], peak > 0.95);
 
                     if (ch === 'OUT1') updateBbeLadders(1, peak);
                     if (ch === 'OUT2') updateBbeLadders(2, peak);
