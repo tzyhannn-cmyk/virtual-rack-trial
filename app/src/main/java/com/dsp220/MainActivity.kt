@@ -469,11 +469,11 @@ class MainActivity : AppCompatActivity() {
                         val safeTitleJson = JSONObject.quote(videoTitle)
 
                         withContext(Dispatchers.Main) {
-                            dspWebView.evaluateJavascript(
-                                "onAudioExtracted($safeUrlJson, $safeTitleJson);",
-                                null
-                            )
-                        }
+    dspWebView.evaluateJavascript(
+        "onAudioExtractedWithTitle($safeUrlJson, $safeTitleJson);",
+        null
+    )
+}
                     } else {
                         val safeErrorMsg = JSONObject.quote("Format audio tidak ditemukan.")
                         withContext(Dispatchers.Main) {
